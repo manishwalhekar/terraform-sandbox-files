@@ -15,11 +15,23 @@ variable "environment" {
 }
 
 variable "applications" {
-  description = "Frontend applications to deploy"
-  type        = set(string)
+  type = map(object({
+    port    = number
+    domain  = string
+    enabled = bool
+  }))
 
-  default = [
-    "angular",
-    "react"
-  ]
+  default = {
+    angular = {
+      port    = 4200
+      domain  = "angular.example.com"
+      enabled = true
+    }
+
+    react = {
+      port    = 3000
+      domain  = "react.example.com"
+      enabled = true
+    }
+  }
 }
