@@ -14,6 +14,7 @@ variable "environment" {
   }
 }
 
+
 variable "applications" {
   type = map(object({
     port    = number
