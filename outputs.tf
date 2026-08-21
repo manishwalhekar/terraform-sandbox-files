@@ -1,18 +1,12 @@
-output "frontend_bucket_names" {
-  description = "Names of the frontend S3 buckets"
+output "frontend_buckets" {
+  description = "Frontend bucket information"
 
   value = {
-    for app, bucket in aws_s3_bucket.frontend :
-    app => bucket.bucket
-  }
-}
-
-output "frontend_bucket_arns" {
-  description = "ARNs of the frontend S3 buckets"
-
-  value = {
-    for app, bucket in aws_s3_bucket.frontend :
-    app => bucket.arn
+    for name, bucket in aws_s3_bucket.frontend :
+    name => {
+      bucket_name = bucket.bucket
+      bucket_arn  = bucket.arn
+    }
   }
 }
 
